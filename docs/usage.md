@@ -65,3 +65,23 @@ Linux:
 
 ### Command-line Syntax
 The main executable is run from command line with arguments.
+| Option | Description |
+| --- | --- |
+| -h, --help | Display the built-in help message |
+| -i, --input-file INPUT_FILE | Specifies the file containing a list of target host IP addresses to scan. |
+| -o, --output-file OUTPUT_FILE | Specifies the file name to write scan results and output to. |
+| -p, --protocol | Specifies the target protocol to use when scanning the target hosts. Currently, the tool will automatically use the default port of the protocol, and port is unchangeable without modifying source code. |
+| -b, --response-size-threshold RESPONSE_SIZE_THRESHOLD | Threshold of response size in bytes. Any hosts replying with a response under this size will be discarded as it is useless for amplification. Defaults to be equal to the request payload size if not set. (default: None) |
+| -t, --timeout TIMEOUT | Maximum time in seconds to wait before a host responds. If host does not respond, it will be considered as unreachable. |
+| -s, --output-syntax OUTPUT_SYNTAX | Formatting syntax for output written to file. Variables: [ip], [bytes], where [ip] is IP of host and [bytes] is the recorded response size, like: "[ip] [bytes]", "[ip], [bytes]", "[ip]" (default: [ip]) |
+| -v, --log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL} | Log level to display when program is running. (default: 20) |
+
+| Usage Example | Description |
+| --- | --- |
+| `amplifilter.py -i dns_up_wan_hosts.txt -o reflectors.txt -p dns` | Scan for DNS amplifiers specified in the `dns_up_wan_hosts.txt` file, using the DNS protocol, and output working amplifiers to `reflectors.txt`. All other settings kept default. |
+| `amplifilter.py -i ntp_up_wan_hosts.txt -o amplifiers.txt -p ntp -b 100 -t 10 -s "[ip], [bytes]"` | Scan for all hosts in `ntp_up_wan_hosts.txt` for NTP reflectors, but only count a host as a "working amplifier" if its response size is equal or greater than 100 bytes. Record all "working" ones in `amplifiers.txt` with their response size recorded during the scan, written in a format like `1.1.1.1, 101`, and ignore all other hosts that don't fulfil this standard. Wait up to 10 seconds before concluding that a host is not connectable. |
+
+### Inspecting the Run Log
+While scanning, the tool outputs colourful runtime logs that records results in live.
+
+The tool also outputs statistical information after the full run to show insights of the scan.
