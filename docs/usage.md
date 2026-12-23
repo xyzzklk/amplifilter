@@ -85,3 +85,6 @@ The main executable is run from command line with arguments.
 While scanning, the tool outputs colourful runtime logs that records results in live.
 
 The tool also outputs statistical information after the full run to show insights of the scan.
+
+### Further Usage
+You can keep processing the hosts that are confirmed to be amplifiers. It is worth noting that there is a possibility that the hosts detected do not act as a proper amplifier in a real DDoS simulation or stress test. For example, becoming unresponsive, no longer reflecting attack traffic mid-flooding or amplification rate suddenly dropping. AmpliFilter only guarantees that the host was amplifying at the very moment during the scan.
