@@ -48,7 +48,7 @@ Confirm that the script can execute normally by displaying its help menu.
 python amplifilter.py -h
 ```
 
-#### Option 2: Choosing a Compiled Release
+#### Option 2: Choosing a Pre-Compiled Release
 Go to the [Releases](https://github.com/xyzzklk/amplifilter/releases) page to select the latest version of release compatible with your OS.
 
 Download and extract the archive, then use the following command to test if the binary runs.
@@ -62,6 +62,11 @@ Linux:
 ```shell
 ./amplifilter -h
 ```
+
+#### Option 3: Compiling Yourself
+You could use Nuitka or PyInstaller to compile the main script yourself to produce an environment-independent single binary executable of the tool.
+
+Nuitka is generally recommended over PyInstaller for size efficiency and anti-reverse engineering in a red team scenario.
 
 ### Command-line Syntax
 The main executable is run from command line with arguments.
