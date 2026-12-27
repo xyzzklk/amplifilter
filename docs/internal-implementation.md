@@ -39,7 +39,7 @@ There is no unified formula for wire-level amplification rate. The formula often
 
 In our implementation, the wire-level amplification factor is calculated based on the request and response payload size combined with the UDP and IPv4 header lengths.
 
-The length of the UDP header is fixed, so $L_{header,UDP} = 8\,\text{bytes}$. The IPv4 header length is variable, and we decide to use its minimum length when with no options for simplicity, which gives $L_{header,IPv4} = 20\,\text{bytes}$.
+The length of the UDP header is fixed, so $L_{header,UDP} = 8\text{ bytes}$. The IPv4 header length is variable, and we decide to use its minimum length when with no options for simplicity, which gives $L_{header,IPv4} = 20\text{ bytes}$.
 
 So
 
