@@ -118,7 +118,7 @@ def arg_parser(argv: list=None) -> argparse.Namespace:
         type=legal_output_str,
         default='[ip]',
         help='Formatting syntax for output file. Variables: [ip], [bytes], where [ip] '
-             'is IP of host and [bytes] is the recorded response size.'
+             'is IP of host and [bytes] is the recorded response size. '
              "Like: \"[ip] [bytes]\", \"[ip], [bytes]\", \"[ip]\"",
     )
 
