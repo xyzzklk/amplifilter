@@ -53,23 +53,23 @@ Fore more, see our [documentation](/docs).
 
 # Supported Protocols
 
-| Protocol | Default Port | Default Probe Payload |
-| :--- | :---: | :--- |
-| **DNS** | 53 | ANY query to root zone (`.`) with EDNS0 |
-| **NTP** | 123 | NTP V2 mode 7 (Private/Control - classic `monlist`) |
-| **Memcached** | 11211 | `stats` command |
-| **SNMP** | 161 | SNMPv2c GetBulk query (`public` community string) |
-| **LDAP** | 389 | CLDAP search request (`objectclass=*`) |
-| **SSDP** | 1900 | M-SEARCH discovery packet |
-| **Chargen** | 19 | Character generator test payload |
-| **Quake** | 27960 | `getstatus` connectionless packet |
-| **mDNS** | 5353 | Multicast pointer record query |
-| **TFTP** | 69 | Read request to `/x` (NETASCII decode) |
-| **Portmap** | 111 | ONC RPC DUMP request (AUTH_NULL) |
-| **NetBIOS** | 137 | NBSTAT query for domain/WORKGROUP info |
-| **CoAP** | 5683 | CoAP v1 `GET /.well-known/core` |
+| Protocol | Default Port |
+| :--- | :---: |
+| **DNS** | 53 |
+| **NTP** | 123 |
+| **Memcached** | 11211 |
+| **SNMP** | 161 |
+| **LDAP** | 389 |
+| **SSDP** | 1900 |
+| **Chargen** | 19 |
+| **Quake** | 27960 |
+| **mDNS** | 5353 |
+| **TFTP** | 69 |
+| **Portmap** | 111 |
+| **NetBIOS** | 137 |
+| **CoAP** | 5683 |
 
-Note that currently there's only one default payload (which might not be optimised) for each protocol. Whether this will change in the future is unknown. For more, see our [documentation](/docs/internal-implementation.md).
+Note that currently there is only one default payload (which might not be optimised) for each protocol. Whether this will change in the future is unknown. For more, see our [documentation](/docs/internal-implementation.md).
 
 If you have better payloads that you want to provide, feel welcome to [contribute](/CONTRIBUTING.md).
 
