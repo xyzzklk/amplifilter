@@ -48,7 +48,7 @@ Confirm that the script can execute normally by displaying its help menu.
 python amplifilter.py -h
 ```
 
-#### Option 2: Choosing a Compiled Release
+#### Option 2: Choosing a Pre-Compiled Release
 Go to the [Releases](https://github.com/xyzzklk/amplifilter/releases) page to select the latest version of release compatible with your OS.
 
 Download and extract the archive, then use the following command to test if the binary runs.
@@ -61,6 +61,62 @@ Windows:
 Linux:
 ```shell
 ./amplifilter -h
+```
+
+#### Option 3: Compiling Yourself
+You could use Nuitka or PyInstaller to compile the main script yourself to produce an environment-independent single binary executable of the tool.
+
+Nuitka is generally recommended over PyInstaller for size efficiency and anti-reverse engineering in a red team scenario.
+
+To compile with Nuitka on Windows 11 (assuming already in venv), use
+```powershell
+pip install nuitka
+python -m nuitka --onefile --assume-yes-for-downloads `
+  --output-filename=amplifilter.exe `
+  --company-name="xyzzklk" `
+  --product-name="AmpliFilter" `
+  --file-description="A light-weight scanner for detecting UDP services vulnerable to becoming reflectors of amplification DDoS attacks." `
+  --file-version=1.1.0.0 `
+  --product-version=1.1.0.0 `
+  --copyright="Copyright (c) 2026 xyzzklk" `
+  amplifilter.py
+```
+
+To run:
+```powershell
+./amplifilter.exe --help
+```
+
+To compile with Nuitka on Kali Linux (with newly created venv), run
+```shell
+sudo apt update
+sudo apt install -y build-essential python3-dev python3-venv patchelf ccache
+python -m venv .afenv
+source .afenv/bin/activate
+pip install -r requirements.txt
+pip install nuitka
+python3 -m nuitka --onefile --assume-yes-for-downloads --output-filename=amplifilter amplifilter.py
+```
+
+To run:
+```shell
+chmod +x amplifilter
+./amplifilter --help
+```
+
+To distribute it, on Windows:
+```powershell
+New-Item -ItemType Directory -Force -Path dist\amplifilter-v1.1.0-windows-x64 | Out-Null
+Copy-Item amplifilter.exe, README.md, LICENSE.md, CHANGELOG.md dist\amplifilter-v1.1.0-windows-x64\
+# Remember to add 7z to PATH
+7z a -t7z -mx=9 "amplifilter-v1.1.0-windows-x64.7z" "dist\*"
+```
+
+On Kali Linux:
+```shell
+mkdir -p dist/amplifilter-v1.1.0-linux-amd64
+cp amplifilter README.md LICENSE.md CHANGELOG.md dist/amplifilter-v1.1.0-linux-amd64/
+tar -czvf amplifilter-v1.1.0-linux-amd64.tar.gz -C dist amplifilter-v1.1.0-linux-amd64
 ```
 
 ### Command-line Syntax
