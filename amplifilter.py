@@ -300,7 +300,7 @@ def main(argv: list=None):
                     '[red]%s: NETWORK ERROR - %s: %s[/]', host_ip, type(e).__name__, e,
                 )
             except Exception as e:
-                logging.warning('[bold red]%s: UNHANDLED EXCEPTION:[/]', exc_info=True)
+                logging.warning('[bold red]%s: UNHANDLED EXCEPTION:[/]', host_ip, exc_info=True)
 
     # If input file is empty...
     if sum_metrics.num_total_hosts == 0:
