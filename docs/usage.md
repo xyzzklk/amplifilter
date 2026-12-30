@@ -68,6 +68,45 @@ You could use Nuitka or PyInstaller to compile the main script yourself to produ
 
 Nuitka is generally recommended over PyInstaller for size efficiency and anti-reverse engineering in a red team scenario.
 
+To compile with Nuitka on Windows 11 (assuming already in venv), use
+```powershell
+pip install nuitka
+python -m nuitka --onefile --assume-yes-for-downloads `
+  --output-filename=amplifilter.exe `
+  --company-name="xyzzklk" `
+  --product-name="AmpliFilter" `
+  --file-description="A light-weight scanner for detecting UDP services vulnerable to becoming reflectors of amplification DDoS attacks." `
+  --file-version=1.1.0.0 `
+  --product-version=1.1.0.0 `
+  --copyright="Copyright (c) 2026 xyzzklk" `
+  amplifilter.py
+```
+
+To run:
+```powershell
+./amplifilter.exe --help
+```
+
+To compile with Nuitka on Kali Linux (with newly created venv), run
+```shell
+sudo apt update
+sudo apt install -y build-essential python3-dev python3-venv patchelf ccache
+python -m venv .afenv
+source .afenv/bin/activate
+pip install -r requirements.txt
+pip install nuitka
+python3 -m nuitka --onefile --assume-yes-for-downloads --output-filename=amplifilter amplifilter.py
+```
+
+To run:
+```shell
+chmod +x amplifilter
+./amplifilter --help
+```
+
+To distribute it, on Windows:
+
+
 ### Command-line Syntax
 The main executable is run from command line with arguments.
 | Option | Description |
