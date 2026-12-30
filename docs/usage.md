@@ -105,7 +105,19 @@ chmod +x amplifilter
 ```
 
 To distribute it, on Windows:
+```powershell
+New-Item -ItemType Directory -Force -Path dist\amplifilter-v1.1.0-windows-x64 | Out-Null
+Copy-Item amplifilter.exe, README.md, LICENSE.md, CHANGELOG.md dist\amplifilter-v1.1.0-windows-x64\
+# Remember to add 7z to PATH
+7z a -t7z -mx=9 "amplifilter-v1.1.0-windows-x64.7z" "dist\*"
+```
 
+On Kali Linux:
+```shell
+mkdir -p dist/amplifilter-v1.1.0-linux-amd64
+cp amplifilter README.md LICENSE.md CHANGELOG.md dist/amplifilter-v1.1.0-linux-amd64/
+tar -czvf amplifilter-v1.1.0-linux-amd64.tar.gz -C dist amplifilter-v1.1.0-linux-amd64
+```
 
 ### Command-line Syntax
 The main executable is run from command line with arguments.
